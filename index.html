@@ -19,15 +19,11 @@
       --border: rgba(255, 255, 255, 0.1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Cairo', sans-serif;
-      background: radial-gradient(circle at top, #251738 0%, var(--bg) 60%);
+      background: radial-gradient(circle at top, #241736 0%, var(--bg) 60%);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.7;
@@ -35,16 +31,15 @@
 
     .lock-screen {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
     }
 
     .lock-box {
       width: 100%;
       max-width: 390px;
-      background: var(--card);
+      background: rgba(23, 19, 33, 0.92);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 32px 24px;
@@ -52,21 +47,12 @@
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
     }
 
-    .lock-box h1 {
-      font-size: 1.6rem;
-      margin-bottom: 8px;
-      color: var(--accent-2);
-    }
+    .lock-box h1 { font-size: 1.6rem; margin-bottom: 6px; }
+    .lock-box p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
 
-    .lock-box p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 20px;
-    }
-
-    .lock-box input {
+    .lock-input {
       width: 100%;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--card-2);
@@ -74,38 +60,31 @@
       font-family: inherit;
       font-size: 1.1rem;
       text-align: center;
-      letter-spacing: 4px;
+      letter-spacing: 6px;
       margin-bottom: 14px;
       outline: none;
     }
 
-    .lock-box input:focus {
-      border-color: var(--accent);
-    }
+    .lock-input:focus { border-color: var(--accent); }
 
     .btn {
       width: 100%;
       padding: 13px 18px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), #ff8fab);
+      background: linear-gradient(135deg, var(--accent), #ff85a1);
       color: #fff;
       font-family: inherit;
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
     }
 
     .error-msg {
-      color: #ff758f;
+      color: #ff8fa3;
       font-size: 0.9rem;
-      min-height: 24px;
-      margin-top: 8px;
+      margin-top: 10px;
+      min-height: 22px;
     }
 
     .app {
@@ -124,211 +103,175 @@
       margin-bottom: 28px;
     }
 
-    .hero h2 {
-      font-size: 2rem;
-      color: var(--accent-2);
-      margin-bottom: 8px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 24px;
-    }
+    .hero h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin-bottom: 8px; }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 24px; }
 
     .counter-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      max-width: 640px;
-      margin: 0 auto;
     }
 
     .counter-card {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 14px 10px;
+      padding: 16px 10px;
     }
 
     .counter-num {
       font-size: 1.7rem;
       font-weight: 800;
       color: var(--accent-2);
-      display: block;
     }
 
-    .counter-label {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .counter-label { font-size: 0.85rem; color: var(--muted); }
 
-    .section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px 20px;
-      margin-bottom: 28px;
-    }
-
-    .section h3 {
+    .section-title {
       font-size: 1.35rem;
-      margin-bottom: 16px;
-      color: var(--accent-2);
-    }
-
-    .promises-list {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-    }
-
-    .promises-list li {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
-      font-size: 1rem;
+      margin: 30px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .gallery {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 16px;
     }
 
     .photo-card {
-      background: var(--card-2);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
     }
 
     .photo-card img {
       width: 100%;
-      height: 230px;
+      height: 260px;
       object-fit: cover;
       display: block;
-      background: #120e1a;
+      background: var(--card-2);
     }
 
     .photo-caption {
-      padding: 10px 12px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      text-align: center;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      color: var(--text);
     }
 
-    @media (max-width: 720px) {
-      .counter-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .gallery {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .promises {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
     }
 
-    @media (max-width: 440px) {
-      .gallery {
-        grid-template-columns: 1fr;
-      }
+    .promises ul { list-style: none; display: grid; gap: 12px; }
+
+    .promises li {
+      background: var(--card-2);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border-right: 4px solid var(--accent);
+    }
+
+    @media (max-width: 760px) {
+      .counter-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="lock-screen" id="lockScreen">
-    <div class="lock-box">
+  <section class="lock-screen" id="lockScreen">
+    <form class="lock-box" id="lockForm">
       <h1>زياد &amp; ريناد</h1>
-      <p>أدخل كلمة السر لفتح صفحة الذكريات</p>
-      <input type="password" id="passInput" inputmode="numeric" placeholder="••••" maxlength="10" />
-      <button class="btn" onclick="unlockPage()">دخول</button>
+      <p>ريناد حبيبة أبوها — اكتب كلمة السر لفتح صفحة الذكريات</p>
+      <input type="password" class="lock-input" id="passInput" placeholder="••••" autocomplete="off" required />
+      <button type="submit" class="btn">دخول</button>
       <div class="error-msg" id="errorMsg"></div>
-    </div>
-  </div>
+    </form>
+  </section>
 
-  <main class="app" id="appContent">
-    <section class="hero">
-      <h2>زياد &amp; ريناد</h2>
-      <p>مساحتنا الخاصة من 14/11/2026 — كل يوم بيعدي وإحنا مع بعض أحلى من اللي قبله.</p>
+  <main class="app" id="app">
+    <header class="hero">
+      <h1>زياد &amp; ريناد</h1>
+      <p>ريناد حبيبة أبوها — مساحة صغيرة لينا إحنا وبس (بداية حكايتنا: 14/11/2026).</p>
       <div class="counter-grid">
         <div class="counter-card">
-          <span class="counter-num" id="days">0</span>
-          <span class="counter-label">أيام</span>
+          <div class="counter-num" id="days">0</div>
+          <div class="counter-label">أيام</div>
         </div>
         <div class="counter-card">
-          <span class="counter-num" id="hours">0</span>
-          <span class="counter-label">ساعات</span>
+          <div class="counter-num" id="hours">0</div>
+          <div class="counter-label">ساعات</div>
         </div>
         <div class="counter-card">
-          <span class="counter-num" id="minutes">0</span>
-          <span class="counter-label">دقائق</span>
+          <div class="counter-num" id="minutes">0</div>
+          <div class="counter-label">دقائق</div>
         </div>
         <div class="counter-card">
-          <span class="counter-num" id="seconds">0</span>
-          <span class="counter-label">ثواني</span>
+          <div class="counter-num" id="seconds">0</div>
+          <div class="counter-label">ثواني</div>
         </div>
       </div>
-    </section>
+    </header>
 
-    <section class="section">
-      <h3>وعودنا لبعض</h3>
-      <ul class="promises-list">
-        <li>نفضل سند لبعض في الحلوة والمرة مهما حصل.</li>
-        <li>نسمع بعض دايماً ونحل أي زعل بسرعة ومن غير كبر.</li>
-        <li>نبني أحلامنا خطوة بخطوة ونفرح بنجاحات بعض.</li>
+    <h2 class="section-title">أجمل ذكرياتنا</h2>
+    <section class="gallery" id="gallery"></section>
+
+    <h2 class="section-title">وعودي ليكي يا ريناد</h2>
+    <section class="promises">
+      <ul>
+        <li>هفضل دايماً في ضهرك وسندك مهما حصل.</li>
+        <li>هحافظ على ضحكتك وأكون أول حد يفرحك في أي وقت.</li>
+        <li>هنكمل سوا خطوة بخطوة ونبني ذكريات أحلى وأحلى.</li>
       </ul>
-    </section>
-
-    <section class="section">
-      <h3>صور ذكرياتنا (9 صور)</h3>
-      <div class="gallery" id="gallery"></div>
     </section>
   </main>
 
   <script>
     const PASSCODE = "1411";
-    const START_DATE = new Date("2026-11-14T00:00:00");
+    const START_DATE = new Date(2026, 10, 14, 0, 0, 0);
 
-    // استبدل روابط الصور هنا بروابط الصور التسع الخاصة بك
     const PHOTOS = [
-      { src: "https://via.placeholder.com/600x400/201a2e/ffb3c6?text=Photo+1", caption: "ذكرى 1" },
-      { src: "https://via.placeholder.com/600x400/201a2e/ffb3c6?text=Photo+2", caption: "ذكرى 2" },
-      { src: "https://via.placeholder.com/600x400/201a2e/ffb3c6?text=Photo+3", caption: "ذكرى 3" },
-      { src: "https://via.placeholder.com/600x400/201a2e/ffb3c6?text=Photo+4", caption: "ذكرى 4" },
-      { src: "https://via.placeholder.com/600x400/201a2e/ffb3c6?text=Photo+5", caption: "ذكرى 5" },
-      { src: "https://via.placeholder.com/600x400/201a2e/ffb3c6?text=Photo+6", caption: "ذكرى 6" },
-      { src: "https://via.placeholder.com/600x400/201a2e/ffb3c6?text=Photo+7", caption: "ذكرى 7" },
-      { src: "https://via.placeholder.com/600x400/201a2e/ffb3c6?text=Photo+8", caption: "ذكرى 8" },
-      { src: "https://via.placeholder.com/600x400/201a2e/ffb3c6?text=Photo+9", caption: "ذكرى 9" }
+      { src: "https://i.ibb.co/Wv2591c7/IMG-7218.jpg", caption: "انتي عوضي الجميل اللي ربنا بعتهولي ❤️" },
+      { src: "https://i.ibb.co/TMWr1vsM/IMG-7216.jpg", caption: "أحلى لحظة جمعتنا سوا" },
+      { src: "https://i.ibb.co/FLBXYj0Z/IMG-7213.jpg", caption: "إيدينا سوا طول العمر" },
+      { src: "https://i.ibb.co/Y4qqsDt4/IMG-7210.jpg", caption: "ضحكتك بالدنيا كلها" },
+      { src: "https://i.ibb.co/zTBxBwSh/IMG-7209.jpg", caption: "قربك أمان وراحة بال" },
+      { src: "https://i.ibb.co/Q3qKdct6/IMG-7211.jpg", caption: "تفاصيل صغيرة ما بتتنسيش" },
+      { src: "https://i.ibb.co/JwK2mbvb/e8d32282-c83e-491c-a52f-f70cbac24893.jpg", caption: "ريناد حبيبه ابوها" },
+      { src: "https://i.ibb.co/RTwMcz0c/29db31ec-ea82-4c5d-babc-0bcd5617095f.jpg", caption: "وجودك في حياتي نعمة" },
+      { src: "https://i.ibb.co/F42QYF7Y/c77205ba-8b80-469d-997f-1a7bfbe684d9.jpg", caption: "القمر دا كلو معايا انا ربنا يخليكي ليا ينور عيني ❤️🥹🥰" }
     ];
 
-    function unlockPage() {
-      const val = document.getElementById("passInput").value.trim();
-      const err = document.getElementById("errorMsg");
-      if (val === PASSCODE) {
-        document.getElementById("lockScreen").style.display = "none";
-        document.getElementById("appContent").style.display = "block";
-        renderGallery();
-        updateCounter();
-        setInterval(updateCounter, 1000);
-      } else {
-        err.textContent = "كلمة السر غير صحيحة، جرب مرة أخرى.";
-      }
-    }
+    const lockScreen = document.getElementById("lockScreen");
+    const app = document.getElementById("app");
+    const lockForm = document.getElementById("lockForm");
+    const passInput = document.getElementById("passInput");
+    const errorMsg = document.getElementById("errorMsg");
+    const gallery = document.getElementById("gallery");
 
-    document.getElementById("passInput").addEventListener("keydown", function (e) {
-      if (e.key === "Enter") unlockPage();
-    });
+    function renderGallery() {
+      gallery.innerHTML = PHOTOS.map((item, idx) => `
+        <article class="photo-card">
+          <img src="${item.src}" alt="صورة ${idx + 1}" loading="lazy" />
+          <div class="photo-caption">${item.caption}</div>
+        </article>
+      `).join("");
+    }
 
     function updateCounter() {
       const now = new Date();
-      let diff = Math.max(0, Math.floor((now - START_DATE) / 1000));
-      const days = Math.floor(diff / 86400);
-      diff %= 86400;
-      const hours = Math.floor(diff / 3600);
-      diff %= 3600;
-      const minutes = Math.floor(diff / 60);
-      const seconds = diff % 60;
+      const diff = Math.max(0, now - START_DATE);
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
 
       document.getElementById("days").textContent = days;
       document.getElementById("hours").textContent = String(hours).padStart(2, "0");
@@ -336,17 +279,25 @@
       document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
     }
 
-    function renderGallery() {
-      const gallery = document.getElementById("gallery");
-      gallery.innerHTML = PHOTOS.map(
-        (item, index) => `
-          <div class="photo-card">
-            <img src="${item.src}" alt="ذكرى ${index + 1}" loading="lazy" />
-            <div class="photo-caption">${item.caption}</div>
-          </div>
-        `
-      ).join("");
+    function unlock() {
+      lockScreen.style.display = "none";
+      app.style.display = "block";
+      renderGallery();
+      updateCounter();
+      setInterval(updateCounter, 1000);
     }
+
+    lockForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (passInput.value.trim() === PASSCODE) {
+        errorMsg.textContent = "";
+        unlock();
+      } else {
+        errorMsg.textContent = "كلمة السر غلط، جرب تاني.";
+        passInput.value = "";
+        passInput.focus();
+      }
+    });
   </script>
 </body>
 </html>
